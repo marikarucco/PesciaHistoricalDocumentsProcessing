@@ -1,6 +1,6 @@
 # Estrazione di informazioni dai documenti della Cartiera di Pescia
 
-Pipeline per la digitalizzazione e la consultazione di documenti manoscritti storici della Cartiera di Pescia, sviluppata in Python tramite un Jupyter Notebook.
+Pipeline per la digitalizzazione e la consultazione di documenti manoscritti storici della Cartiera di Pescia, sviluppata in Python tramite un Notebook.
 
 Il progetto ha l'obiettivo di trasformare le immagini dei manoscritti in un archivio digitale interrogabile, combinando tecniche di elaborazione delle immagini, riconoscimento dei caratteri (OCR), correzione delle trascrizioni ed estrazione di informazioni strutturate.
 
@@ -20,7 +20,7 @@ I segmenti vengono salvati in formato PNG, insieme ai metadati che permettono di
 
 La trascrizione dei segmenti viene effettuata con [Churro-3B](https://huggingface.co/stanford-oval/churro-3B), un modello multimodale basato su Qwen2.5-VL e specializzato nella trascrizione di documenti manoscritti storici.
 
-La pipeline utilizza il template XML di Churro per generare una rappresentazione strutturata del documento ed estrarre il testo degli elementi `Line`. Le trascrizioni vengono salvate progressivamente in un file JSONL, consentendo di riprendere l'elaborazione senza ripetere l'OCR sui segmenti già trascritti. Viene inoltre registrato un indicatore di possibile troncamento dell'output.
+La pipeline utilizza il template XML di Churro per generare una rappresentazione strutturata del documento ed estrarre il testo degli elementi Line. Le trascrizioni vengono salvate progressivamente in un file JSONL, consentendo di riprendere l'elaborazione senza ripetere l'OCR sui segmenti già trascritti. Viene inoltre registrato un indicatore di possibile troncamento dell'output.
 
 ### 3. Correzione post-OCR ed estrazione delle entità
 
@@ -45,12 +45,11 @@ L'estrazione delle entità utilizza espressioni regolari e regole euristiche. Le
 
 L'ultima fase genera un'interfaccia web statica in HTML, CSS e JavaScript per esplorare i documenti elaborati. L'archivio permette di:
 
-- visualizzare le immagini dei segmenti e le relative trascrizioni;
+- visualizzare le immagini dei segmenti;
 - ricercare termini nel testo e nelle informazioni estratte;
 - filtrare i documenti per città, anno e tipologia documentaria;
-- ordinare i risultati cronologicamente o secondo l'ordine originale;
+- ordinare i risultati per data o secondo l'ordine originale;
 - accedere al documento originale su Europeana, quando il relativo identificativo è disponibile;
-- consultare progressivamente i risultati e utilizzare un'interfaccia adattabile allo schermo, con tema chiaro e scuro.
 
 
 ## Risultati della pipeline
@@ -70,13 +69,10 @@ pescia_segmentazione_new/
 
 Il dataset originale dei manoscritti non è incluso nella cartella condivisa. Per rieseguire la pipeline a partire dalla segmentazione è necessario disporre delle immagini originali e inserirle nella directory `pescia_immagini/`.
 
-### Consultazione dell'archivio
-
-Per consultare l'archivio già generato è sufficiente scaricare il file `archivio.html` da Google Drive e aprirlo nel browser. Le trascrizioni, le entità estratte e le immagini dei segmenti, incorporate in Base64, sono contenute direttamente nel file HTML. La ricerca, il filtraggio e l'ordinamento vengono eseguiti localmente tramite JavaScript, senza necessità di eseguire il notebook, utilizzare una GPU o disporre di una connessione a Internet. I collegamenti ai documenti originali su Europeana richiedono invece una connessione.
 
 ## Installazione ed esecuzione
 
-Il notebook è configurato per Google Colab e utilizza Google Drive per la memorizzazione dei dati. È consigliato un ambiente con GPU per l'inferenza di Churro-3B.
+Il notebook è configurato per Google Colab e utilizza Google Drive per la memorizzazione dei dati. È necessario un ambiente con GPU per l'inferenza di Churro-3B.
 
 1. Aprire [`EstrazioneInformazioniDocumentiPescia.ipynb`](./EstrazioneInformazioniDocumentiPescia.ipynb) in Google Colab.
 2. Selezionare un runtime con GPU.
